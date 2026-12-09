@@ -1,4 +1,4 @@
-"""Runnable M4 full-body experiment, evidence suite and live viewer."""
+"""Run the full-body simulation in the viewer or in batch mode."""
 from __future__ import annotations
 
 import argparse
@@ -25,28 +25,28 @@ def report(folder, results, repeat):
                     f"<td><a href='{name}/curves.png'>curves</a> · <a href='{name}/trajectory.csv'>CSV</a> · "
                     f"<a href='{name}/trajectory.npz'>full states</a></td></tr>")
     content = """<!doctype html><html lang='en'><meta charset='utf-8'>
-<title>M4 Full Body Simulation Validation</title><style>
+<title>Standing and chest-push trials</title><style>
 body{font:16px/1.6 system-ui;max-width:1250px;margin:36px auto;padding:0 24px;color:#20303e;background:#f8fafc}
 h1,h2{color:#12354b}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #c8d5dd;padding:9px;text-align:left}
 th{background:#e5eef3}img{max-width:100%;height:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .note{padding:18px;background:#e8f1f6;border-left:5px solid #267b9a}a{color:#176b92}
-</style><h1>M4 Full Body Simulation Validation</h1>
-<p>Physics-Constrained Prediction of 3D Human Responses to External Forces · 50 N verification</p>
+</style><h1>Standing and chest-push trials</h1>
+<p>Physics-Constrained Prediction of 3D Human Responses to External Forces</p>
 <p class='note'><b>Scope:</b> Real MuJoCo integration of the detailed MyoSim full-body model, with a free six-degree-of-freedom root and ground contact support. The temporary controller uses internal joint servos. This is not a muscle recruitment policy, validated human recovery, stepping or machine learning.</p>
 <h2>Model and control assumptions</h2><p>The original 123 joints, 129 position coordinates, 128 velocity coordinates, 416 muscle actuators, 424 tendons and 51 internal scalar joint couplings are retained. The model mass is 84.265 kg. The 122 added affine PD servos act only at internal joints; they do not drive the root. Original muscle controls are zero, while passive muscle forces remain. Servo limits are numerical limits, not human strength estimates. No pose is overwritten during integration.</p>
 <p>The initial shoulder elevation is 0.15 rad to remove the default upper-arm/thorax overlap. The initial static contact equilibrium is computed offline. Ground solver settings and the implicitfast integrator are explicit in each config. Original collision shapes, friction and self-contact pairs are retained; the zero-mass segmented shell and blue joint axes are display only.</p>
 <h2>Recorded experiments</h2><p>SI world axes: +Z up, -Y forward in the initial stance, +X subject left. A chest-local point follows the torso; force direction is fixed in world coordinates. Pulses occupy [2.0, 2.2) seconds. Both force and its moment about the torso COM are applied and logged.</p>
 <table><tr><th>Trial</th><th>Seconds</th><th>Impulse xyz (N s)</th><th>Min pelvis (m)</th><th>Max tilt (deg)</th><th>Ground penetration (mm)</th><th>Mean ground force / weight</th><th>Fall flag</th><th>Evidence</th></tr>""" + "".join(rows) + "</table>"
     content += f"<p>Repeatability after full reset: maximum qpos difference {repeat['qpos_max_abs']:.3g}; maximum qvel difference {repeat['qvel_max_abs']:.3g}. Same process, same model and input. <a href='acceptance.json'>Machine-readable acceptance checks</a>.</p>"
-    content += """<h2>M4 evidence checklist</h2><ul>
+    content += """<h2>Simulation checks</h2><ul>
 <li>Unsupported standing: ten-second trial, signed foot force versus weight, free-root and no-world-weld audit.</li>
 <li>Repeatable push: two complete forward trials after reset, plus backward and lateral conditions.</li>
 <li>Units and force timing: discrete pulse intervals, force and offset moment, integrated impulse; controller OFF trials are separately labelled.</li>
 <li>Contact behaviour: per-contact signed world forces, geom IDs, distance and inclusion margin; maximum penetration includes terminal state. Positive-distance contacts can carry force within the original body margins.</li>
 <li>Reset and state logging: full reset, CSV interval records, NPZ coordinates, velocities, accelerations, activation, controls, force components and body transforms; terminal state included.</li>
 <li>Provenance: model.mjb is directly reloadable with the recorded MuJoCo version; SHA-256 manifests, source hashes, model integrity report and original muscle/added servo inventory accompany every trial.</li>
-</ul><h2>Remaining gaps</h2><p>The declared trials establish an engineering M4 result only. Complete muscle control, natural responses, broad perturbation robustness and human data validation remain open. M5 standing recovery and single-step response are not claimed complete. M6 dataset design and M7 machine learning have not been undertaken. The fall flag is a geometric/contact rule, not a validated human response classifier. Controller-OFF collapse must be interpreted against its no-push control.</p>
-<p><a href='acceptance.json'>Acceptance</a> · <a href='suite_results.json'>All numerical summaries</a> · <a href='standing_0N/model_integrity.json'>Structural integrity</a> · <a href='standing_0N/config.json'>Configuration and units</a></p></html>"""
+</ul><h2>Remaining gaps</h2><p>These runs characterise the standing controller on one body. Human motion data would be needed to evaluate how closely the simulated response resembles a person's movement. The fall flag is a geometric/contact rule, not a validated human response classifier. Controller-OFF collapse must be interpreted against its no-push control.</p>
+<p><a href='acceptance.json'>Acceptance</a> · <a href='suite_results.json'>All numerical summaries</a> · <a href='quiet_stance/model_integrity.json'>Structural integrity</a> · <a href='quiet_stance/config.json'>Configuration and units</a></p></html>"""
     (folder/"report.html").write_text(content, encoding="utf-8")
 
 
@@ -55,27 +55,27 @@ def run_suite(e, folder, visuals=True):
     repeat_state = None
     repeat = None
     for name, enabled, force, duration in (
-            ("standing_0N", True, (0, 0, 0), 10),
-            ("push_forward_50N", True, (0, -50, 0), 8),
-            ("push_forward_50N_repeat", True, (0, -50, 0), 8),
-            ("push_backward_50N", True, (0, 50, 0), 8),
-            ("push_lateral_50N", True, (50, 0, 0), 8),
-            ("servo_off_0N", False, (0, 0, 0), 4),
-            ("servo_off_forward_50N", False, (0, -50, 0), 4)):
+            ("quiet_stance", True, (0, 0, 0), 10),
+            ("forward", True, (0, -50, 0), 8),
+            ("forward_repeat", True, (0, -50, 0), 8),
+            ("backward", True, (0, 50, 0), 8),
+            ("lateral", True, (50, 0, 0), 8),
+            ("uncontrolled_stance", False, (0, 0, 0), 4),
+            ("uncontrolled_forward", False, (0, -50, 0), 4)):
         e.controller_enabled = enabled
         e.reset()
         if any(force): e.schedule_push(force, at_s=2)
         e.run(duration)
         results[name] = e.summary()
-        if name == "push_forward_50N":
+        if name == "forward":
             repeat_state = (np.asarray(e.states["qpos"]), np.asarray(e.states["qvel"]))
-        if name == "push_forward_50N_repeat":
+        if name == "forward_repeat":
             repeat = dict(qpos_max_abs=float(np.max(np.abs(np.asarray(e.states["qpos"])-repeat_state[0]))),
                           qvel_max_abs=float(np.max(np.abs(np.asarray(e.states["qvel"])-repeat_state[1]))))
-        export_trial(e, folder/name, visuals=visuals and name in ("standing_0N", "push_forward_50N"))
+        export_trial(e, folder/name, visuals=visuals and name in ("quiet_stance", "forward"))
         print(f"{name}: fallen={e.ever_fallen}; min pelvis={results[name]['min_pelvis_height_m']:.4f} m; "
               f"penetration={results[name]['max_ground_penetration_m']*1000:.3f} mm", flush=True)
-    standing = results["standing_0N"]
+    standing = results["quiet_stance"]
     checks = dict(
         standing_10s=(not standing["ever_fallen"] and standing["min_pelvis_height_m"] > .90
                       and standing["max_torso_tilt_deg"] < 3),
@@ -83,15 +83,15 @@ def run_suite(e, folder, visuals=True):
         all_trials_ground_penetration_under_5mm=all(r["max_ground_penetration_m"] < .005 for r in results.values()),
         repeat_within_1e_minus_12=repeat["qpos_max_abs"] < 1e-12 and repeat["qvel_max_abs"] < 1e-12,
         no_root_actuator_force=all(r["max_root_actuator_force"] < 1e-8 for r in results.values()),
-        forward_impulse_10Ns=abs(results["push_forward_50N"]["impulse_world_ns"][1]+10) < 1e-10,
+        forward_impulse_10Ns=abs(results["forward"]["impulse_world_ns"][1]+10) < 1e-10,
         original_model_preserved=all(e.audit["checks"].values()))
     write_json(folder/"suite_results.json", results)
     write_json(folder/"acceptance.json", dict(passed=all(checks.values()), checks=checks, repeatability=repeat,
                                             thresholds="Prototype engineering criteria, not biological validation"))
     report(folder, results, repeat)
-    print(f"M4 report: {folder/'report.html'}", flush=True)
+    print(f"Trial report: {folder/'report.html'}", flush=True)
     if not all(checks.values()):
-        raise RuntimeError(f"M4 acceptance failed; inspect report: {checks}")
+        raise RuntimeError(f"Trial checks failed; inspect report: {checks}")
 
 
 def live(e, folder, args):
@@ -150,7 +150,7 @@ def live(e, folder, args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--headless", action="store_true")
-    parser.add_argument("--suite", action="store_true", help="Run supervisor evidence suite")
+    parser.add_argument("--suite", action="store_true", help="Run the standing and chest-push trials")
     parser.add_argument("--duration", type=float, default=8)
     parser.add_argument("--force", type=float, nargs=3, default=(0, -50, 0), metavar=("FX", "FY", "FZ"))
     parser.add_argument("--push-at", type=float, default=2)
@@ -166,7 +166,7 @@ def main():
         parser.error("duration must be finite and positive")
     e = FullBodyExperiment(timestep=args.timestep, controller_enabled=not args.no_controller)
     folder = unique_output(args.output)
-    print(f"Full-body M4: {e.model.nq} qpos / {e.model.nv} velocities / {e.original_nu} muscles + "
+    print(f"Motion Predict: {e.model.nq} qpos / {e.model.nv} velocities / {e.original_nu} muscles + "
           f"{e.model.nu-e.original_nu} temporary internal servos. Output: {folder}", flush=True)
     if args.suite:
         run_suite(e, folder, not args.no_visuals)

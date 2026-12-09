@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+outputs/
+MUJOCO_LOG.TXT
+third_party/myo_sim_0_2_3/.model-ready
+third_party/myo_sim_0_2_3/myo_sim/
+third_party/myo_sim_0_2_3/myo_sim-0.2.3.dist-info/*
+!third_party/myo_sim_0_2_3/myo_sim-0.2.3.dist-info/licenses/

@@ -1,4 +1,4 @@
-"""M4 full-body dynamics with explicit, temporary internal joint servos.
+"""Full-body dynamics with explicit, temporary internal joint servos.
 
 The original MyoSim muscle model is retained. This is an engineering simulation
 validation controller, not muscle recruitment, a human recovery policy or ML.
@@ -97,7 +97,7 @@ def calibrate(model):
 
 def build_fullbody(timestep=.001):
     if not np.isfinite(timestep) or timestep <= 0 or timestep > .002:
-        raise ValueError("M4 timestep must be in (0, 0.002] seconds")
+        raise ValueError("Simulation timestep must be in (0, 0.002] seconds")
     if str(PACKAGE) not in sys.path:
         sys.path.insert(0, str(PACKAGE))
     import myo_sim

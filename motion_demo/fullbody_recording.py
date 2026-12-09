@@ -20,7 +20,7 @@ def write_json(path, value):
 
 
 def unique_output(parent=None):
-    parent = Path(parent) if parent else ROOT / "outputs" / "fullbody_m4"
+    parent = Path(parent) if parent else ROOT / "outputs" / "standing_and_push"
     folder = parent / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
     folder.mkdir(parents=True, exist_ok=False)
     return folder
@@ -159,7 +159,7 @@ def plot_trial(rows, path, mass):
         ax.ticklabel_format(axis="y", style="plain", useOffset=False)
         if ax.get_legend_handles_labels()[0]: ax.legend(loc="best", fontsize=8)
     for ax in axes[-1]: ax.set_xlabel("Simulation time (s)")
-    fig.suptitle("M4 MyoSim full-body dynamics | temporary internal PD servos | no muscle recruitment policy")
+    fig.suptitle("MyoSim full-body dynamics | temporary internal PD servos | no muscle recruitment policy")
     fig.savefig(path, dpi=140)
     plt.close(fig)
 
@@ -230,7 +230,7 @@ def render_trial(e, folder):
             canvas = Image.new("RGB", (720, 730), "#17222d")
             canvas.paste(Image.fromarray(renderer.render().copy()), (0, 70))
             draw = ImageDraw.Draw(canvas)
-            draw.text((14, 8), "M4 full-body dynamics | recorded states | temporary joint servos", font=font, fill="white")
+            draw.text((14, 8), "Full-body dynamics | recorded states | temporary joint servos", font=font, fill="white")
             draw.text((14, 33), f"t={row['time_s']:.2f} s | F=({row['force_x_n']:.0f}, {row['force_y_n']:.0f}, {row['force_z_n']:.0f}) N | control {'ON' if e.controller_enabled else 'OFF'}", font=font, fill="#b9dfea")
             frames.append(canvas)
         push_indices = [i for i, r in enumerate(e.rows) if any(r[f"force_{a}_n"] for a in "xyz")]

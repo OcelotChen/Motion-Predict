@@ -1,20 +1,15 @@
 # Motion Predict
 
-Semester 1 experimental evidence for *Physics-Constrained Prediction of 3D Human Responses to External Forces*.
+Motion Predict is a work in progress for previewing how a 3D character moves after an external force. The current prototype uses MuJoCo and a MyoSim body. You can start from a standing pose, apply a brief push to the chest, reset the body and export the motion and ground-contact forces.
 
-## M4 standing and chest-push checks
+## Run the viewer
 
-The 9 December 2026 snapshot contains seven MuJoCo trials on the same MyoSim body. Each loaded trial used a 50 N chest pulse for 0.200 s. [Measured results](results_from_trajectories.json) and [acceptance checks](acceptance.json) accompany the [per-trial configurations and trajectories](trials/).
+On Windows, install 64-bit Python 3.13 with the Python launcher, then run this command from the project folder:
 
-| Report item | Evidence |
-| --- | --- |
-| Figure 3.1 | [Chest push at 2.100 s](figures/Figure_3_1.png) |
-| Table 4.1 | [Measurements](results_from_trajectories.json) and [verification script](check_results.py) |
-| Figure 4.1 | [Pelvis-height plot](figures/Figure_4_1_EN.png) and [plotted data](figures/figure4_1_data.csv) |
-| Simulation | [Source](motion_demo/), [tests](tests/) and [test log](test_results.txt) |
+```powershell
+.\run.cmd
+```
 
-From the repository root, run `py -3.13 check_results.py --figure-data my_figure4_1.csv` to recalculate the measurements and plot series. To run the viewer on Windows, use `RUN_M4.cmd`. [INDEX.txt](INDEX.txt) lists the controls and dependencies.
+The first launch installs the Python dependencies and extracts the body model. The viewer opens paused. Press **Space** to start the scheduled push. To choose the moment yourself, press **R** while paused, **Space** to start, then **P** to apply the push. **E** exports the recording. **R** saves the current recording and returns the model to its starting pose.
 
-## Complete archive
-
-Release `m4-50n-2026-12-09` contains `M4_50N_Evidence.zip`, including the 220.7 MB compiled body used for Figure 3.1. Extract the complete release archive to re-render the figure from its saved state. The [archive checksum](archive/M4_50N_Evidence.zip.sha256) and [per-file checksums](archive/SHA256SUMS.txt) identify the archived bytes.
+Recordings are saved under `outputs/standing_and_push/`. The [standing and push experiments](experiments/standing_and_push/) include the reference trials, their settings and the measurements used in the progress report.

@@ -1,4 +1,4 @@
-"""Recompute the M4 measurements and figure series from the seven saved trials."""
+"""Recompute the standing and push measurements and figure series from the seven saved trials."""
 import argparse
 import csv
 import json
@@ -8,15 +8,32 @@ from pathlib import Path
 from statistics import mean
 
 ROOT = Path(__file__).resolve().parent
+EXPERIMENT = ROOT / "experiments" / "standing_and_push"
 TRIALS = {
-    "standing_0N": (10, (0, 0, 0), 1),
-    "push_forward_50N": (8, (0, -50, 0), 1),
-    "push_forward_50N_repeat": (8, (0, -50, 0), 1),
-    "push_backward_50N": (8, (0, 50, 0), 1),
-    "push_lateral_50N": (8, (50, 0, 0), 1),
-    "servo_off_0N": (4, (0, 0, 0), 0),
-    "servo_off_forward_50N": (4, (0, -50, 0), 0),
+    "quiet_stance": (10, (0, 0, 0), 1),
+    "forward": (8, (0, -50, 0), 1),
+    "forward_repeat": (8, (0, -50, 0), 1),
+    "backward": (8, (0, 50, 0), 1),
+    "lateral": (8, (50, 0, 0), 1),
+    "uncontrolled_stance": (4, (0, 0, 0), 0),
+    "uncontrolled_forward": (4, (0, -50, 0), 0),
 }
+
+
+def trial_folder(root, name):
+    folder = root / name
+    if folder.exists():
+        return folder
+    legacy = {
+        "forward_repeat": "push_forward_50N_repeat",
+        "forward": "push_forward_50N",
+        "backward": "push_backward_50N",
+        "lateral": "push_lateral_50N",
+        "uncontrolled_forward": "servo_off_forward_50N",
+        "uncontrolled_stance": "servo_off_0N",
+        "quiet_stance": "standing_0N",
+    }
+    return root / legacy[name]
 
 
 def check(root, figure_data=None):
@@ -24,7 +41,7 @@ def check(root, figure_data=None):
     initial = None
     initial_point = None
     for name, (duration, force, servo) in TRIALS.items():
-        folder = root / name
+        folder = trial_folder(root, name)
         with (folder / "trajectory.csv").open(encoding="utf-8-sig", newline="") as stream:
             rows = list(csv.DictReader(stream))
         config = json.loads((folder / "config.json").read_text(encoding="utf-8"))
@@ -60,9 +77,9 @@ def check(root, figure_data=None):
                              minimum_pelvis_m=min(min(heights),final["pelvis_height_m"]), first_flag_s=fallen_at,
                              min_after_flag_m=min(heights[first:]+[final["pelvis_height_m"]]) if first is not None else None,
                              height_at_flag_m=heights[first] if first is not None else None, peak_penetration_mm=worst)
-        if name in ("push_forward_50N", "push_backward_50N"):
+        if name in ("forward", "backward"):
             traces[name] = times + [duration], heights + [final["pelvis_height_m"]], flags + [int(final["fallen"])]
-    fwd, bwd = traces["push_forward_50N"], traces["push_backward_50N"]
+    fwd, bwd = traces["forward"], traces["backward"]
     assert fwd[0] == bwd[0]
     if figure_data:
         with Path(figure_data).open("x", encoding="utf-8", newline="") as stream:
@@ -74,7 +91,7 @@ def check(root, figure_data=None):
 
 def check_states(root):
     import numpy as np
-    paths = [root / n for n in ("push_forward_50N", "push_forward_50N_repeat")]
+    paths = [trial_folder(root, n) for n in ("forward", "forward_repeat")]
     files = [p / ("joint_states.npz" if (p/"joint_states.npz").exists() else "trajectory.npz") for p in paths]
     with np.load(files[0], allow_pickle=False) as a, np.load(files[1], allow_pickle=False) as b:
         return {k: float(np.abs(a[k]-b[k]).max()) for k in ("qpos","qvel","terminal_qpos","terminal_qvel")}
@@ -82,7 +99,7 @@ def check_states(root):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("folder", nargs="?", type=Path, default=ROOT/"trials")
+    parser.add_argument("folder", nargs="?", type=Path, default=EXPERIMENT/"trials")
     parser.add_argument("--figure-data", type=Path)
     parser.add_argument("--states", action="store_true", help="Compare saved joint states using NumPy.")
     args = parser.parse_args()

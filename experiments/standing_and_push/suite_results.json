@@ -1,5 +1,5 @@
 {
-  "standing_0N": {
+  "quiet_stance": {
     "duration_s": 10.0,
     "samples": 10000,
     "mass_kg": 84.26498825710956,
@@ -44,7 +44,7 @@
     },
     "pushes": []
   },
-  "push_forward_50N": {
+  "forward": {
     "duration_s": 8.0,
     "samples": 8000,
     "mass_kg": 84.26498825710956,
@@ -107,7 +107,7 @@
       }
     ]
   },
-  "push_forward_50N_repeat": {
+  "forward_repeat": {
     "duration_s": 8.0,
     "samples": 8000,
     "mass_kg": 84.26498825710956,
@@ -170,7 +170,7 @@
       }
     ]
   },
-  "push_backward_50N": {
+  "backward": {
     "duration_s": 8.0,
     "samples": 8000,
     "mass_kg": 84.26498825710956,
@@ -233,7 +233,7 @@
       }
     ]
   },
-  "push_lateral_50N": {
+  "lateral": {
     "duration_s": 8.0,
     "samples": 8000,
     "mass_kg": 84.26498825710956,
@@ -296,7 +296,7 @@
       }
     ]
   },
-  "servo_off_0N": {
+  "uncontrolled_stance": {
     "duration_s": 4.0,
     "samples": 4000,
     "mass_kg": 84.26498825710956,
@@ -341,7 +341,7 @@
     },
     "pushes": []
   },
-  "servo_off_forward_50N": {
+  "uncontrolled_forward": {
     "duration_s": 4.0,
     "samples": 4000,
     "mass_kg": 84.26498825710956,

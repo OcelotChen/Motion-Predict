@@ -1,4 +1,4 @@
-"""Render the two evidence figures from saved M4 states and the exported plot series."""
+"""Render the two evidence figures from recorded simulation states and the exported plot series."""
 import csv
 import sys
 from pathlib import Path
@@ -10,6 +10,7 @@ import mujoco
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from check_results import trial_folder
 from motion_demo.fullbody_recording import decorate, view_options
 
 
@@ -82,6 +83,6 @@ def plot_chart(series, target):
 if __name__ == "__main__":
     run, series, target = map(Path,sys.argv[1:])
     target.mkdir(exist_ok=True,parents=True)
-    render_frame(run/"push_forward_50N",target)
+    render_frame(trial_folder(run,"forward"),target)
     plot_chart(series,target)
 

@@ -1,5 +1,5 @@
 {
-  "standing_0N": {
+  "quiet_stance": {
     "duration_s": 10,
     "mean_support_n": 826.639534802635,
     "impulse_ns": [
@@ -13,7 +13,7 @@
     "height_at_flag_m": null,
     "peak_penetration_mm": 0.0
   },
-  "push_forward_50N": {
+  "forward": {
     "duration_s": 8,
     "mean_support_n": 826.6393917306369,
     "impulse_ns": [
@@ -27,7 +27,7 @@
     "height_at_flag_m": null,
     "peak_penetration_mm": 0.0
   },
-  "push_forward_50N_repeat": {
+  "forward_repeat": {
     "duration_s": 8,
     "mean_support_n": 826.6393917306369,
     "impulse_ns": [
@@ -41,7 +41,7 @@
     "height_at_flag_m": null,
     "peak_penetration_mm": 0.0
   },
-  "push_backward_50N": {
+  "backward": {
     "duration_s": 8,
     "mean_support_n": 826.645034205683,
     "impulse_ns": [
@@ -55,7 +55,7 @@
     "height_at_flag_m": 0.6139102190554466,
     "peak_penetration_mm": 4.484852774989053
   },
-  "push_lateral_50N": {
+  "lateral": {
     "duration_s": 8,
     "mean_support_n": 826.6394950464321,
     "impulse_ns": [
@@ -69,7 +69,7 @@
     "height_at_flag_m": null,
     "peak_penetration_mm": 0.0
   },
-  "servo_off_0N": {
+  "uncontrolled_stance": {
     "duration_s": 4,
     "mean_support_n": 826.5828880528134,
     "impulse_ns": [
@@ -83,7 +83,7 @@
     "height_at_flag_m": 0.6142285702077449,
     "peak_penetration_mm": 1.1032330746774703
   },
-  "servo_off_forward_50N": {
+  "uncontrolled_forward": {
     "duration_s": 4,
     "mean_support_n": 826.5706493282128,
     "impulse_ns": [
