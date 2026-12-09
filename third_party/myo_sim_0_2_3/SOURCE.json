@@ -1,0 +1,8 @@
+{
+  "package": "myo-sim",
+  "version": "0.2.3",
+  "source": "https://pypi.org/project/myo-sim/0.2.3/",
+  "repository": "https://github.com/MyoHub/myo_sim",
+  "wheel_sha256": "259eb2bb9bbd7a484b18de3be4951562789b90a568713ff2ac19b100392c6ce3",
+  "license_file": "myo_sim-0.2.3.dist-info/licenses/LICENSE"
+}

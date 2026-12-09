@@ -1,0 +1,27 @@
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+D:\MotionPredict\M4_50N\motion_demo\display_model.py:54: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  original=spec.compile(); ref=mujoco.MjData(original);mujoco.mj_forward(original,ref)
+D:\MotionPredict\M4_50N\motion_demo\display_model.py:118: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  model=spec.compile();data=mujoco.MjData(model);mujoco.mj_forward(model,data)
+D:\MotionPredict\M4_50N\motion_demo\fullbody.py:114: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  base = spec.compile()
+D:\MotionPredict\M4_50N\motion_demo\fullbody.py:128: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  model = spec.compile()
+test_controller_off_disables_bias_as_well_as_command (test_fullbody.FullBodyTests.test_controller_off_disables_bias_as_well_as_command) ... ok
+test_export_model_hash_and_exact_restart (test_fullbody.FullBodyTests.test_export_model_hash_and_exact_restart) ... ok
+test_force_timing_offset_moment_and_generalised_mapping (test_fullbody.FullBodyTests.test_force_timing_offset_moment_and_generalised_mapping) ... ok
+test_model_preserved_and_free_root (test_fullbody.FullBodyTests.test_model_preserved_and_free_root) ... ok
+test_no_ground_means_free_fall_even_with_servos (test_fullbody.FullBodyTests.test_no_ground_means_free_fall_even_with_servos) ... ok
+test_reject_bad_force_and_overlap (test_fullbody.FullBodyTests.test_reject_bad_force_and_overlap) ... ok
+test_reset_replays_full_state_and_clears_input (test_fullbody.FullBodyTests.test_reset_replays_full_state_and_clears_input) ... ok
+test_standing_ten_seconds_and_signed_weight_support (test_fullbody.FullBodyTests.test_standing_ten_seconds_and_signed_weight_support) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 40.044s
+
+OK

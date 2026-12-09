@@ -1,0 +1,106 @@
+{
+  "standing_0N": {
+    "duration_s": 10,
+    "mean_support_n": 826.639534802635,
+    "impulse_ns": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimum_pelvis_m": 0.9471262784349352,
+    "first_flag_s": null,
+    "min_after_flag_m": null,
+    "height_at_flag_m": null,
+    "peak_penetration_mm": 0.0
+  },
+  "push_forward_50N": {
+    "duration_s": 8,
+    "mean_support_n": 826.6393917306369,
+    "impulse_ns": [
+      0.0,
+      -10.0,
+      0.0
+    ],
+    "minimum_pelvis_m": 0.9450055123807086,
+    "first_flag_s": null,
+    "min_after_flag_m": null,
+    "height_at_flag_m": null,
+    "peak_penetration_mm": 0.0
+  },
+  "push_forward_50N_repeat": {
+    "duration_s": 8,
+    "mean_support_n": 826.6393917306369,
+    "impulse_ns": [
+      0.0,
+      -10.0,
+      0.0
+    ],
+    "minimum_pelvis_m": 0.9450055123807086,
+    "first_flag_s": null,
+    "min_after_flag_m": null,
+    "height_at_flag_m": null,
+    "peak_penetration_mm": 0.0
+  },
+  "push_backward_50N": {
+    "duration_s": 8,
+    "mean_support_n": 826.645034205683,
+    "impulse_ns": [
+      0.0,
+      10.0,
+      0.0
+    ],
+    "minimum_pelvis_m": 0.18791732599941127,
+    "first_flag_s": 3.678,
+    "min_after_flag_m": 0.18791732599941127,
+    "height_at_flag_m": 0.6139102190554466,
+    "peak_penetration_mm": 4.484852774989053
+  },
+  "push_lateral_50N": {
+    "duration_s": 8,
+    "mean_support_n": 826.6394950464321,
+    "impulse_ns": [
+      10.0,
+      0.0,
+      0.0
+    ],
+    "minimum_pelvis_m": 0.9471252183655232,
+    "first_flag_s": null,
+    "min_after_flag_m": null,
+    "height_at_flag_m": null,
+    "peak_penetration_mm": 0.0
+  },
+  "servo_off_0N": {
+    "duration_s": 4,
+    "mean_support_n": 826.5828880528134,
+    "impulse_ns": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimum_pelvis_m": 0.17903289225699817,
+    "first_flag_s": 0.341,
+    "min_after_flag_m": 0.17903289225699817,
+    "height_at_flag_m": 0.6142285702077449,
+    "peak_penetration_mm": 1.1032330746774703
+  },
+  "servo_off_forward_50N": {
+    "duration_s": 4,
+    "mean_support_n": 826.5706493282128,
+    "impulse_ns": [
+      0.0,
+      -10.0,
+      0.0
+    ],
+    "minimum_pelvis_m": 0.17903289225699817,
+    "first_flag_s": 0.341,
+    "min_after_flag_m": 0.17903289225699817,
+    "height_at_flag_m": 0.6142285702077449,
+    "peak_penetration_mm": 1.1032330746774703
+  },
+  "reset_differences": {
+    "qpos": 0.0,
+    "qvel": 0.0,
+    "terminal_qpos": 0.0,
+    "terminal_qvel": 0.0
+  }
+}

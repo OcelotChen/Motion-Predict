@@ -1,0 +1,1031 @@
+{
+  "checks": {
+    "body_mass": true,
+    "body_inertia": true,
+    "body_parentid": true,
+    "body_pos": true,
+    "body_quat": true,
+    "jnt_type": true,
+    "jnt_bodyid": true,
+    "jnt_axis": true,
+    "jnt_pos": true,
+    "jnt_range": true,
+    "jnt_limited": true,
+    "dof_damping": true,
+    "dof_armature": true,
+    "qpos0": true,
+    "eq_type": true,
+    "eq_obj1id": true,
+    "eq_obj2id": true,
+    "eq_data": true,
+    "eq_solref": true,
+    "eq_solimp": true,
+    "eq_active0": true,
+    "tendon_range": true,
+    "tendon_stiffness": true,
+    "tendon_damping": true,
+    "tendon_adr": true,
+    "tendon_num": true,
+    "wrap_type": true,
+    "wrap_objid": true,
+    "wrap_prm": true,
+    "geom_size": true,
+    "geom_pos": true,
+    "geom_quat": true,
+    "geom_contype": true,
+    "geom_conaffinity": true,
+    "geom_friction": true,
+    "pair_geom1": true,
+    "pair_geom2": true,
+    "pair_solref": true,
+    "pair_solimp": true,
+    "pair_friction": true,
+    "actuator_trntype": true,
+    "actuator_trnid": true,
+    "actuator_dyntype": true,
+    "actuator_dynprm": true,
+    "actuator_gaintype": true,
+    "actuator_gainprm": true,
+    "actuator_biastype": true,
+    "actuator_biasprm": true,
+    "actuator_ctrlrange": true,
+    "actuator_lengthrange": true,
+    "actuator_gear": true,
+    "dimensions": true,
+    "free_root": true,
+    "no_mocap": true,
+    "no_root_servo": true,
+    "joint_equalities_only": true
+  },
+  "original_display_audit": {
+    "checks": {
+      "body_parentid": true,
+      "body_mass": true,
+      "body_inertia": true,
+      "body_pos": true,
+      "body_quat": true,
+      "jnt_type": true,
+      "jnt_bodyid": true,
+      "jnt_axis": true,
+      "jnt_pos": true,
+      "jnt_range": true,
+      "jnt_limited": true,
+      "qpos0": true,
+      "dof_damping": true,
+      "dof_armature": true,
+      "actuator_trnid": true,
+      "actuator_gainprm": true,
+      "actuator_biasprm": true,
+      "actuator_dynprm": true,
+      "actuator_ctrlrange": true,
+      "tendon_range": true,
+      "tendon_stiffness": true,
+      "tendon_damping": true,
+      "counts": true,
+      "geom_bodyid": true,
+      "geom_type": true,
+      "geom_size": true,
+      "geom_pos": true,
+      "geom_quat": true,
+      "geom_contype": true,
+      "geom_conaffinity": true,
+      "geom_friction": true,
+      "geom_solref": true,
+      "geom_solimp": true
+    },
+    "max_acceleration_difference": 0.0,
+    "display_mapping": [
+      {
+        "display": "shell_chest",
+        "source_body": "torso",
+        "group": 3
+      },
+      {
+        "display": "shell_abdomen",
+        "source_body": "Abdomen",
+        "group": 3
+      },
+      {
+        "display": "shell_pelvis",
+        "source_body": "pelvis",
+        "group": 3
+      },
+      {
+        "display": "shell_head",
+        "source_body": "head",
+        "group": 3
+      },
+      {
+        "display": "joint_neck",
+        "source_body": "head",
+        "group": 3
+      },
+      {
+        "display": "joint_waist",
+        "source_body": "Abdomen",
+        "group": 3
+      },
+      {
+        "display": "rig_pelvis",
+        "source_body": "pelvis",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_pelvis",
+        "source_body": "pelvis",
+        "group": 4
+      },
+      {
+        "display": "rig_spine",
+        "source_body": "lumbar5",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_spine",
+        "source_body": "lumbar5",
+        "group": 4
+      },
+      {
+        "display": "rig_neck_head",
+        "source_body": "head",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_neck_head",
+        "source_body": "head",
+        "group": 4
+      },
+      {
+        "display": "rig_clavicle_r",
+        "source_body": "clavicle_r",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_clavicle_r",
+        "source_body": "clavicle_r",
+        "group": 4
+      },
+      {
+        "display": "rig_hip_link_r",
+        "source_body": "pelvis",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_hip_link_r",
+        "source_body": "pelvis",
+        "group": 4
+      },
+      {
+        "display": "rig_palm_r",
+        "source_body": "lunate_r",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_palm_r",
+        "source_body": "lunate_r",
+        "group": 4
+      },
+      {
+        "display": "shell_upper_arm_r",
+        "source_body": "humerus_r",
+        "group": 3
+      },
+      {
+        "display": "rig_upper_arm_r",
+        "source_body": "humerus_r",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_upper_arm_r",
+        "source_body": "humerus_r",
+        "group": 4
+      },
+      {
+        "display": "shell_forearm_r",
+        "source_body": "ulna_r",
+        "group": 3
+      },
+      {
+        "display": "rig_forearm_r",
+        "source_body": "ulna_r",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_forearm_r",
+        "source_body": "ulna_r",
+        "group": 4
+      },
+      {
+        "display": "shell_thigh_r",
+        "source_body": "femur_r",
+        "group": 3
+      },
+      {
+        "display": "rig_thigh_r",
+        "source_body": "femur_r",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_thigh_r",
+        "source_body": "femur_r",
+        "group": 4
+      },
+      {
+        "display": "shell_calf_r",
+        "source_body": "tibia_r",
+        "group": 3
+      },
+      {
+        "display": "rig_calf_r",
+        "source_body": "tibia_r",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_calf_r",
+        "source_body": "tibia_r",
+        "group": 4
+      },
+      {
+        "display": "shell_deltoid_r",
+        "source_body": "humerus_r",
+        "group": 3
+      },
+      {
+        "display": "joint_femur_r",
+        "source_body": "femur_r",
+        "group": 3
+      },
+      {
+        "display": "joint_tibia_r",
+        "source_body": "tibia_r",
+        "group": 3
+      },
+      {
+        "display": "joint_talus_r",
+        "source_body": "talus_r",
+        "group": 3
+      },
+      {
+        "display": "joint_ulna_r",
+        "source_body": "ulna_r",
+        "group": 3
+      },
+      {
+        "display": "joint_lunate_r",
+        "source_body": "lunate_r",
+        "group": 3
+      },
+      {
+        "display": "shell_palm_r",
+        "source_body": "lunate_r",
+        "group": 3
+      },
+      {
+        "display": "shell_foot_r",
+        "source_body": "calcn_r",
+        "group": 3
+      },
+      {
+        "display": "rig_foot_r",
+        "source_body": "calcn_r",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_foot_r",
+        "source_body": "calcn_r",
+        "group": 4
+      },
+      {
+        "display": "shell_proximal_thumb_r",
+        "source_body": "proximal_thumb_r",
+        "group": 3
+      },
+      {
+        "display": "rig_proximal_thumb_r",
+        "source_body": "proximal_thumb_r",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_proximal_thumb_r",
+        "source_body": "proximal_thumb_r",
+        "group": 4
+      },
+      {
+        "display": "joint_proximal_thumb_r",
+        "source_body": "proximal_thumb_r",
+        "group": 3
+      },
+      {
+        "display": "shell_distal_thumb_r",
+        "source_body": "distal_thumb_r",
+        "group": 3
+      },
+      {
+        "display": "rig_distal_thumb_r",
+        "source_body": "distal_thumb_r",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_distal_thumb_r",
+        "source_body": "distal_thumb_r",
+        "group": 4
+      },
+      {
+        "display": "joint_distal_thumb_r",
+        "source_body": "distal_thumb_r",
+        "group": 3
+      },
+      {
+        "display": "shell_2proxph_r",
+        "source_body": "2proxph_r",
+        "group": 3
+      },
+      {
+        "display": "rig_2proxph_r",
+        "source_body": "2proxph_r",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_2proxph_r",
+        "source_body": "2proxph_r",
+        "group": 4
+      },
+      {
+        "display": "joint_2proxph_r",
+        "source_body": "2proxph_r",
+        "group": 3
+      },
+      {
+        "display": "shell_midph2_r",
+        "source_body": "midph2_r",
+        "group": 3
+      },
+      {
+        "display": "rig_midph2_r",
+        "source_body": "midph2_r",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_midph2_r",
+        "source_body": "midph2_r",
+        "group": 4
+      },
+      {
+        "display": "joint_midph2_r",
+        "source_body": "midph2_r",
+        "group": 3
+      },
+      {
+        "display": "shell_distph2_r",
+        "source_body": "distph2_r",
+        "group": 3
+      },
+      {
+        "display": "rig_distph2_r",
+        "source_body": "distph2_r",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_distph2_r",
+        "source_body": "distph2_r",
+        "group": 4
+      },
+      {
+        "display": "joint_distph2_r",
+        "source_body": "distph2_r",
+        "group": 3
+      },
+      {
+        "display": "shell_3proxph_r",
+        "source_body": "3proxph_r",
+        "group": 3
+      },
+      {
+        "display": "rig_3proxph_r",
+        "source_body": "3proxph_r",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_3proxph_r",
+        "source_body": "3proxph_r",
+        "group": 4
+      },
+      {
+        "display": "joint_3proxph_r",
+        "source_body": "3proxph_r",
+        "group": 3
+      },
+      {
+        "display": "shell_midph3_r",
+        "source_body": "midph3_r",
+        "group": 3
+      },
+      {
+        "display": "rig_midph3_r",
+        "source_body": "midph3_r",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_midph3_r",
+        "source_body": "midph3_r",
+        "group": 4
+      },
+      {
+        "display": "joint_midph3_r",
+        "source_body": "midph3_r",
+        "group": 3
+      },
+      {
+        "display": "shell_distph3_r",
+        "source_body": "distph3_r",
+        "group": 3
+      },
+      {
+        "display": "rig_distph3_r",
+        "source_body": "distph3_r",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_distph3_r",
+        "source_body": "distph3_r",
+        "group": 4
+      },
+      {
+        "display": "joint_distph3_r",
+        "source_body": "distph3_r",
+        "group": 3
+      },
+      {
+        "display": "shell_4proxph_r",
+        "source_body": "4proxph_r",
+        "group": 3
+      },
+      {
+        "display": "rig_4proxph_r",
+        "source_body": "4proxph_r",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_4proxph_r",
+        "source_body": "4proxph_r",
+        "group": 4
+      },
+      {
+        "display": "joint_4proxph_r",
+        "source_body": "4proxph_r",
+        "group": 3
+      },
+      {
+        "display": "shell_midph4_r",
+        "source_body": "midph4_r",
+        "group": 3
+      },
+      {
+        "display": "rig_midph4_r",
+        "source_body": "midph4_r",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_midph4_r",
+        "source_body": "midph4_r",
+        "group": 4
+      },
+      {
+        "display": "joint_midph4_r",
+        "source_body": "midph4_r",
+        "group": 3
+      },
+      {
+        "display": "shell_distph4_r",
+        "source_body": "distph4_r",
+        "group": 3
+      },
+      {
+        "display": "rig_distph4_r",
+        "source_body": "distph4_r",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_distph4_r",
+        "source_body": "distph4_r",
+        "group": 4
+      },
+      {
+        "display": "joint_distph4_r",
+        "source_body": "distph4_r",
+        "group": 3
+      },
+      {
+        "display": "shell_5proxph_r",
+        "source_body": "5proxph_r",
+        "group": 3
+      },
+      {
+        "display": "rig_5proxph_r",
+        "source_body": "5proxph_r",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_5proxph_r",
+        "source_body": "5proxph_r",
+        "group": 4
+      },
+      {
+        "display": "joint_5proxph_r",
+        "source_body": "5proxph_r",
+        "group": 3
+      },
+      {
+        "display": "shell_midph5_r",
+        "source_body": "midph5_r",
+        "group": 3
+      },
+      {
+        "display": "rig_midph5_r",
+        "source_body": "midph5_r",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_midph5_r",
+        "source_body": "midph5_r",
+        "group": 4
+      },
+      {
+        "display": "joint_midph5_r",
+        "source_body": "midph5_r",
+        "group": 3
+      },
+      {
+        "display": "shell_distph5_r",
+        "source_body": "distph5_r",
+        "group": 3
+      },
+      {
+        "display": "rig_distph5_r",
+        "source_body": "distph5_r",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_distph5_r",
+        "source_body": "distph5_r",
+        "group": 4
+      },
+      {
+        "display": "joint_distph5_r",
+        "source_body": "distph5_r",
+        "group": 3
+      },
+      {
+        "display": "rig_clavicle_l",
+        "source_body": "clavicle_l",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_clavicle_l",
+        "source_body": "clavicle_l",
+        "group": 4
+      },
+      {
+        "display": "rig_hip_link_l",
+        "source_body": "pelvis",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_hip_link_l",
+        "source_body": "pelvis",
+        "group": 4
+      },
+      {
+        "display": "rig_palm_l",
+        "source_body": "lunate_l",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_palm_l",
+        "source_body": "lunate_l",
+        "group": 4
+      },
+      {
+        "display": "shell_upper_arm_l",
+        "source_body": "humerus_l",
+        "group": 3
+      },
+      {
+        "display": "rig_upper_arm_l",
+        "source_body": "humerus_l",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_upper_arm_l",
+        "source_body": "humerus_l",
+        "group": 4
+      },
+      {
+        "display": "shell_forearm_l",
+        "source_body": "ulna_l",
+        "group": 3
+      },
+      {
+        "display": "rig_forearm_l",
+        "source_body": "ulna_l",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_forearm_l",
+        "source_body": "ulna_l",
+        "group": 4
+      },
+      {
+        "display": "shell_thigh_l",
+        "source_body": "femur_l",
+        "group": 3
+      },
+      {
+        "display": "rig_thigh_l",
+        "source_body": "femur_l",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_thigh_l",
+        "source_body": "femur_l",
+        "group": 4
+      },
+      {
+        "display": "shell_calf_l",
+        "source_body": "tibia_l",
+        "group": 3
+      },
+      {
+        "display": "rig_calf_l",
+        "source_body": "tibia_l",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_calf_l",
+        "source_body": "tibia_l",
+        "group": 4
+      },
+      {
+        "display": "shell_deltoid_l",
+        "source_body": "humerus_l",
+        "group": 3
+      },
+      {
+        "display": "joint_femur_l",
+        "source_body": "femur_l",
+        "group": 3
+      },
+      {
+        "display": "joint_tibia_l",
+        "source_body": "tibia_l",
+        "group": 3
+      },
+      {
+        "display": "joint_talus_l",
+        "source_body": "talus_l",
+        "group": 3
+      },
+      {
+        "display": "joint_ulna_l",
+        "source_body": "ulna_l",
+        "group": 3
+      },
+      {
+        "display": "joint_lunate_l",
+        "source_body": "lunate_l",
+        "group": 3
+      },
+      {
+        "display": "shell_palm_l",
+        "source_body": "lunate_l",
+        "group": 3
+      },
+      {
+        "display": "shell_foot_l",
+        "source_body": "calcn_l",
+        "group": 3
+      },
+      {
+        "display": "rig_foot_l",
+        "source_body": "calcn_l",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_foot_l",
+        "source_body": "calcn_l",
+        "group": 4
+      },
+      {
+        "display": "shell_proximal_thumb_l",
+        "source_body": "proximal_thumb_l",
+        "group": 3
+      },
+      {
+        "display": "rig_proximal_thumb_l",
+        "source_body": "proximal_thumb_l",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_proximal_thumb_l",
+        "source_body": "proximal_thumb_l",
+        "group": 4
+      },
+      {
+        "display": "joint_proximal_thumb_l",
+        "source_body": "proximal_thumb_l",
+        "group": 3
+      },
+      {
+        "display": "shell_distal_thumb_l",
+        "source_body": "distal_thumb_l",
+        "group": 3
+      },
+      {
+        "display": "rig_distal_thumb_l",
+        "source_body": "distal_thumb_l",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_distal_thumb_l",
+        "source_body": "distal_thumb_l",
+        "group": 4
+      },
+      {
+        "display": "joint_distal_thumb_l",
+        "source_body": "distal_thumb_l",
+        "group": 3
+      },
+      {
+        "display": "shell_2proxph_l",
+        "source_body": "2proxph_l",
+        "group": 3
+      },
+      {
+        "display": "rig_2proxph_l",
+        "source_body": "2proxph_l",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_2proxph_l",
+        "source_body": "2proxph_l",
+        "group": 4
+      },
+      {
+        "display": "joint_2proxph_l",
+        "source_body": "2proxph_l",
+        "group": 3
+      },
+      {
+        "display": "shell_midph2_l",
+        "source_body": "midph2_l",
+        "group": 3
+      },
+      {
+        "display": "rig_midph2_l",
+        "source_body": "midph2_l",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_midph2_l",
+        "source_body": "midph2_l",
+        "group": 4
+      },
+      {
+        "display": "joint_midph2_l",
+        "source_body": "midph2_l",
+        "group": 3
+      },
+      {
+        "display": "shell_distph2_l",
+        "source_body": "distph2_l",
+        "group": 3
+      },
+      {
+        "display": "rig_distph2_l",
+        "source_body": "distph2_l",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_distph2_l",
+        "source_body": "distph2_l",
+        "group": 4
+      },
+      {
+        "display": "joint_distph2_l",
+        "source_body": "distph2_l",
+        "group": 3
+      },
+      {
+        "display": "shell_3proxph_l",
+        "source_body": "3proxph_l",
+        "group": 3
+      },
+      {
+        "display": "rig_3proxph_l",
+        "source_body": "3proxph_l",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_3proxph_l",
+        "source_body": "3proxph_l",
+        "group": 4
+      },
+      {
+        "display": "joint_3proxph_l",
+        "source_body": "3proxph_l",
+        "group": 3
+      },
+      {
+        "display": "shell_midph3_l",
+        "source_body": "midph3_l",
+        "group": 3
+      },
+      {
+        "display": "rig_midph3_l",
+        "source_body": "midph3_l",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_midph3_l",
+        "source_body": "midph3_l",
+        "group": 4
+      },
+      {
+        "display": "joint_midph3_l",
+        "source_body": "midph3_l",
+        "group": 3
+      },
+      {
+        "display": "shell_distph3_l",
+        "source_body": "distph3_l",
+        "group": 3
+      },
+      {
+        "display": "rig_distph3_l",
+        "source_body": "distph3_l",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_distph3_l",
+        "source_body": "distph3_l",
+        "group": 4
+      },
+      {
+        "display": "joint_distph3_l",
+        "source_body": "distph3_l",
+        "group": 3
+      },
+      {
+        "display": "shell_4proxph_l",
+        "source_body": "4proxph_l",
+        "group": 3
+      },
+      {
+        "display": "rig_4proxph_l",
+        "source_body": "4proxph_l",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_4proxph_l",
+        "source_body": "4proxph_l",
+        "group": 4
+      },
+      {
+        "display": "joint_4proxph_l",
+        "source_body": "4proxph_l",
+        "group": 3
+      },
+      {
+        "display": "shell_midph4_l",
+        "source_body": "midph4_l",
+        "group": 3
+      },
+      {
+        "display": "rig_midph4_l",
+        "source_body": "midph4_l",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_midph4_l",
+        "source_body": "midph4_l",
+        "group": 4
+      },
+      {
+        "display": "joint_midph4_l",
+        "source_body": "midph4_l",
+        "group": 3
+      },
+      {
+        "display": "shell_distph4_l",
+        "source_body": "distph4_l",
+        "group": 3
+      },
+      {
+        "display": "rig_distph4_l",
+        "source_body": "distph4_l",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_distph4_l",
+        "source_body": "distph4_l",
+        "group": 4
+      },
+      {
+        "display": "joint_distph4_l",
+        "source_body": "distph4_l",
+        "group": 3
+      },
+      {
+        "display": "shell_5proxph_l",
+        "source_body": "5proxph_l",
+        "group": 3
+      },
+      {
+        "display": "rig_5proxph_l",
+        "source_body": "5proxph_l",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_5proxph_l",
+        "source_body": "5proxph_l",
+        "group": 4
+      },
+      {
+        "display": "joint_5proxph_l",
+        "source_body": "5proxph_l",
+        "group": 3
+      },
+      {
+        "display": "shell_midph5_l",
+        "source_body": "midph5_l",
+        "group": 3
+      },
+      {
+        "display": "rig_midph5_l",
+        "source_body": "midph5_l",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_midph5_l",
+        "source_body": "midph5_l",
+        "group": 4
+      },
+      {
+        "display": "joint_midph5_l",
+        "source_body": "midph5_l",
+        "group": 3
+      },
+      {
+        "display": "shell_distph5_l",
+        "source_body": "distph5_l",
+        "group": 3
+      },
+      {
+        "display": "rig_distph5_l",
+        "source_body": "distph5_l",
+        "group": 4
+      },
+      {
+        "display": "rig_joint_distph5_l",
+        "source_body": "distph5_l",
+        "group": 4
+      },
+      {
+        "display": "joint_distph5_l",
+        "source_body": "distph5_l",
+        "group": 3
+      }
+    ],
+    "joints": 123,
+    "velocity_dofs": 128,
+    "actuators": 416,
+    "tendons": 424
+  },
+  "original_muscles": 416,
+  "added_internal_servos": 122,
+  "nq": 129,
+  "nv": 128,
+  "joints": 123,
+  "tendons": 424,
+  "internal_joint_equalities": 51,
+  "calibration": {
+    "equilibrium_root_residual_norm": 1.5718825088115753e-09,
+    "equilibrium_root_inverse_force": [
+      0.0,
+      0.0,
+      1.5645582607248798e-09,
+      1.396500692862901e-10,
+      5.890185908463685e-11,
+      7.067177789157886e-13
+    ],
+    "initial_shoulder_elevation_rad": 0.15,
+    "method": "offline inverse contact equilibrium; runtime affine joint PD servos"
+  },
+  "deliberate_changes": [
+    "timestep",
+    "implicitfast integrator",
+    "floor priority/solref/solimp",
+    "122 bounded internal PD servos"
+  ],
+  "control_limit": "2000 N for slide / 2000 N m for hinge; numerical ceiling, not physiological"
+}

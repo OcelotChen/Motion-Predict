@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": {
+    "standing_10s": true,
+    "standing_weight_balance": true,
+    "all_trials_ground_penetration_under_5mm": true,
+    "repeat_within_1e_minus_12": true,
+    "no_root_actuator_force": true,
+    "forward_impulse_10Ns": true,
+    "original_model_preserved": true
+  },
+  "repeatability": {
+    "qpos_max_abs": 0.0,
+    "qvel_max_abs": 0.0
+  },
+  "thresholds": "Prototype engineering criteria, not biological validation"
+}

@@ -1,0 +1,63 @@
+{
+  "duration_s": 8.0,
+  "samples": 8000,
+  "mass_kg": 84.26498825710956,
+  "weight_n": 826.6395348022448,
+  "controller_enabled": true,
+  "impulse_world_ns": [
+    0.0,
+    -10.0,
+    0.0
+  ],
+  "max_ground_penetration_m": 0.0,
+  "max_self_penetration_m": 0.0,
+  "min_pelvis_height_m": 0.9450055123807086,
+  "max_torso_tilt_deg": 2.2420100954010356,
+  "mean_ground_to_weight_ratio": 0.999999826923826,
+  "max_root_actuator_force": 8.168529010085957e-14,
+  "max_servo_hinge_torque_nm": 80.03849283443162,
+  "max_servo_slide_force_n": 685.5855502384564,
+  "servo_saturation_samples": 0,
+  "max_muscle_force_n": 592.0436731892211,
+  "final_qvel_norm": 0.001266070582671428,
+  "ever_fallen": false,
+  "final_state": {
+    "com_x_m": -0.02502419837030562,
+    "com_y_m": 0.17098398103095608,
+    "com_z_m": 0.9426678008206024,
+    "pelvis_height_m": 0.9473601235030902,
+    "com_vx_m_s": -3.7358975624773645e-07,
+    "com_vy_m_s": 0.0004836213585671498,
+    "com_vz_m_s": -1.3580084123469908e-05,
+    "torso_tilt_deg": 0.8802412376994416,
+    "left_vertical_n": 413.46917558783065,
+    "right_vertical_n": 413.16815153919737,
+    "ground_x_n": -9.626166425016902e-05,
+    "ground_y_n": 0.11588969085375023,
+    "ground_z_n": 826.637327127028,
+    "ground_penetration_m": 0.0,
+    "self_penetration_m": 0.0,
+    "nonfoot_ground_vertical_n": 0.0,
+    "fallen": 0,
+    "contacts": 6
+  },
+  "pushes": [
+    {
+      "start_step": 2000,
+      "steps": 200,
+      "force_world_n": [
+        0.0,
+        -50.0,
+        0.0
+      ],
+      "body": "torso",
+      "point_local_m": [
+        0.1209920254477419,
+        0.24867548578594031,
+        6.740666334992425e-09
+      ],
+      "requested_start_s": 2.0,
+      "requested_duration_s": 0.2
+    }
+  ]
+}
